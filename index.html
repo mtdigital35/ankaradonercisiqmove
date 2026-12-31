@@ -82,24 +82,22 @@
 
     .app-brand {
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 14px;
+      gap: 10px;
       margin: 0 auto;
-      text-align: left;
+      text-align: center;
     }
 
     .qmove-logo {
-      width: 66px;
-      height: 66px;
+      width: min(100%, 189px);
+      height: auto;
       flex: none;
-      object-fit: cover;
-      border: 1px solid rgba(255, 225, 183, .18);
-      border-radius: 15px;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, .3);
+      object-fit: contain;
     }
 
-    .app-brand-copy { min-width: 0; }
+    .app-brand-copy { min-width: 0; text-align: center; }
     .app-brand-copy .eyebrow { margin: 0 0 5px; font-size: 9px; }
 
     .eyebrow {
@@ -213,6 +211,34 @@
     .address-label { color: #e9c27f; font-size: 10px; font-weight: 750; letter-spacing: .15em; text-transform: uppercase; }
     address { color: #f0e6dd; font-size: 14px; font-style: normal; line-height: 1.55; }
 
+    .copy-address-button {
+      width: 100%;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin-top: 12px;
+      padding: 12px 16px;
+      border: 1px solid rgba(245, 201, 120, .3);
+      border-radius: 14px;
+      color: #f2d59a;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      background: rgba(211, 149, 61, .09);
+      cursor: pointer;
+      transition: background .18s ease, border-color .18s ease, transform .18s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .copy-address-button:hover { border-color: rgba(245, 201, 120, .6); background: rgba(211, 149, 61, .16); }
+    .copy-address-button:active { transform: scale(.99); }
+    .copy-address-button:focus-visible { outline: 3px solid #fff0c3; outline-offset: 3px; }
+    .copy-address-button svg { width: 18px; height: 18px; }
+    .copy-status { margin: 9px 0 0; color: #cbbfba; font-size: 12px; line-height: 1.45; }
+    .copy-status:empty { display: none; }
+
     .footer {
       margin: 18px 0 0;
       color: #94847d;
@@ -241,7 +267,7 @@
     <img class="brand-logo" src="assets/donerci-logo.jpg" alt="Ankara Dönercisi — Meşhur Ramazan Usta" width="1084" height="557">
 
     <div class="app-brand">
-      <img class="qmove-logo" src="assets/qmove-app-icon.png" alt="Qmove uygulama logosu" width="512" height="512">
+      <img class="qmove-logo" src="assets/qmove-logo.png" alt="Qmove resmi logosu" width="189" height="54">
       <div class="app-brand-copy">
         <p class="eyebrow">Google Play uygulaması</p>
         <h1 id="page-title">QMOVE Uygulaması</h1>
@@ -268,7 +294,7 @@
     </a>
 
     <div class="divider" aria-hidden="true"></div>
-    <p class="address-instruction">Aşağıdaki adresi QMOVE'da kopyalayıp girebilirsiniz.</p>
+    <p class="address-instruction">Adresinizi tek dokunuşla kopyalayıp QMOVE'a yapıştırabilirsiniz.</p>
 
     <section class="address-panel" aria-label="İşletme adresi">
       <span class="address-icon" aria-hidden="true">
@@ -283,7 +309,46 @@
       </div>
     </section>
 
+    <button class="copy-address-button" id="copy-address" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="8" y="8" width="13" height="13" rx="2" />
+        <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" />
+      </svg>
+      <span id="copy-label">Adresi kopyala</span>
+    </button>
+    <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+
     <p class="footer">Ankara Dönercisi · Meşhur Ramazan Usta</p>
   </main>
+  <script>
+    const addressText = '502/2 Sokak No: 66/A, Bahçelievler Mahallesi, Karabağlar';
+    const copyButton = document.getElementById('copy-address');
+    const copyLabel = document.getElementById('copy-label');
+    const copyStatus = document.getElementById('copy-status');
+
+    copyButton.addEventListener('click', async () => {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(addressText);
+        } else {
+          const field = document.createElement('textarea');
+          field.value = addressText;
+          field.setAttribute('readonly', '');
+          field.style.position = 'fixed';
+          field.style.opacity = '0';
+          document.body.appendChild(field);
+          field.select();
+          const copied = document.execCommand('copy');
+          field.remove();
+          if (!copied) throw new Error('Clipboard unavailable');
+        }
+        copyLabel.textContent = 'Adres kopyalandı';
+        copyStatus.textContent = "Adres panoya kopyalandı; şimdi QMOVE'a yapıştırabilirsiniz.";
+        window.setTimeout(() => { copyLabel.textContent = 'Adresi kopyala'; }, 2200);
+      } catch (error) {
+        copyStatus.textContent = 'Kopyalama başarısız oldu. Adresi basılı tutup kopyalayabilirsiniz.';
+      }
+    });
+  </script>
 </body>
 </html>

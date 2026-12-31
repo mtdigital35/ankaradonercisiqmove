@@ -80,6 +80,28 @@
       box-shadow: 0 12px 32px rgba(0, 0, 0, .2);
     }
 
+    .app-brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .qmove-logo {
+      width: 66px;
+      height: 66px;
+      flex: none;
+      object-fit: cover;
+      border: 1px solid rgba(255, 225, 183, .18);
+      border-radius: 15px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, .3);
+    }
+
+    .app-brand-copy { min-width: 0; }
+    .app-brand-copy .eyebrow { margin: 0 0 5px; font-size: 9px; }
+
     .eyebrow {
       margin: 0 0 10px;
       color: #e9c27f;
@@ -156,6 +178,13 @@
       background: linear-gradient(90deg, transparent, rgba(245, 201, 120, .28), transparent);
     }
 
+    .address-instruction {
+      margin: 0 0 12px;
+      color: #cbbfba;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
     .address-panel {
       display: flex;
       align-items: flex-start;
@@ -211,8 +240,13 @@
   <main class="card" aria-labelledby="page-title">
     <img class="brand-logo" src="assets/donerci-logo.jpg" alt="Ankara Dönercisi — Meşhur Ramazan Usta" width="1084" height="557">
 
-    <p class="eyebrow">Google Play uygulaması</p>
-    <h1 id="page-title">QMOVE Uygulaması</h1>
+    <div class="app-brand">
+      <img class="qmove-logo" src="assets/qmove-app-icon.png" alt="Qmove uygulama logosu" width="512" height="512">
+      <div class="app-brand-copy">
+        <p class="eyebrow">Google Play uygulaması</p>
+        <h1 id="page-title">QMOVE Uygulaması</h1>
+      </div>
+    </div>
     <p class="subtitle">Uygulamayı Google Play üzerinden indirin.</p>
 
     <a class="download-link" href="https://play.google.com/store/apps/details?id=com.qmove.logistics.consignor" target="_blank" rel="noopener noreferrer" aria-label="QMOVE uygulamasını Google Play'den indir">
@@ -234,6 +268,7 @@
     </a>
 
     <div class="divider" aria-hidden="true"></div>
+    <p class="address-instruction">Aşağıdaki adresi QMOVE'da kopyalayıp girebilirsiniz.</p>
 
     <section class="address-panel" aria-label="İşletme adresi">
       <span class="address-icon" aria-hidden="true">
